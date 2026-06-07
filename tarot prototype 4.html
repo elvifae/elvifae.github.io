@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal Tarot Sanctuary & Spreads Altar</title>
+    <!-- Tailwind CSS for robust modern layout structure -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Warm, whimsical, elegant, and highly readable Google Fonts (Fixed Query Token) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Light Mode Palette: Lavender Blush & Spirit */
+            --bg-light: #FFE9EC;
+            --text-main-light: #3F415D;
+            --text-muted-light: #6E7182;
+            --border-light: rgba(177, 186, 203, 0.4);
+            --panel-bg-light: rgba(255, 255, 255, 0.85);
+            --card-base-light: rgba(255, 251, 251, 0.98);
+            --grid-color-light: rgba(177, 186, 203, 0.15);
+            --sparkle-light: 110, 113, 130;
+
+            /* Dark Mode Palette: Night Sky & Blue Sky */
+            --bg-dark: #2F3146;
+            --text-main-dark: #DDDEEE;
+            --text-muted-dark: #B1BACB;
+            --border-dark: rgba(221, 222, 238, 0.22);
+            --panel-bg-dark: rgba(47, 49, 70, 0.9);
+            --card-base-dark: rgba(63, 65, 93, 0.95);
+            --grid-color-dark: rgba(221, 222, 238, 0.08);
+            --sparkle-dark: 221, 222, 238;
+        }
+
+        /* Prevent system selection highlight during drag gestures */
+        .select-none, button, img, svg {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* Elegant, Cozy, and Mystical Fonts (Completely free of Comic Sans) */
+        .font-whimsical {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .font-cozy {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .font-mystical {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.15em;
+        }
+        .font-elegant {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Smooth Theme transition background sweeps */
+        body {
+            transition: background-color 0.4s ease, color 0.3s ease;
+        }
+
+        /* Dynamic Theme Context Mapping */
+        .theme-light-active {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle, var(--grid-color-light) 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            color: var(--text-main-light);
+            --text-main: var(--text-main-light);
+            --text-muted: var(--text-muted-light);
+            --border-color: var(--border-light);
+            --panel-bg: var(--panel-bg-light);
+            --card-base: var(--card-base-light);
+            --sparkle-rgb: var(--sparkle-light);
+        }
+
+        .theme-dark-active {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle, var(--grid-color-dark) 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            color: var(--text-main-dark);
+            --text-main: var(--text-main-dark);
+            --text-muted: var(--text-muted-dark);
+            --border-color: var(--border-dark);
+            --panel-bg: var(--panel-bg-dark);
+            --card-base: var(--card-base-dark);
+            --sparkle-rgb: var(--sparkle-dark);
+        }
+
+        /* Customized scroll bar properties */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .theme-light-active ::-webkit-scrollbar-thumb {
+            background: rgba(177, 186, 203, 0.6);
+            border-radius: 99px;
+        }
+        .theme-dark-active ::-webkit-scrollbar-thumb {
+            background: rgba(221, 222, 238, 0.35);
+            border-radius: 99px;
+        }
+
+        /* Gentle Cozy cloud container panels */
+        .cloud-panel {
+            border-radius: 24px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            background-color: var(--panel-bg);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .theme-light-active .cloud-panel {
+            box-shadow: 0 8px 24px rgba(177, 186, 203, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+        }
+        .theme-dark-active .cloud-panel {
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.04);
+        }
+
+        /* Cozy Altar Board Grid limits */
+        .altar-board {
+            border-radius: 28px;
+            overflow: hidden;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px dashed var(--border-color);
+        }
+
+        /* Subtle, non-intrusive scale and drift-in animation */
+        @keyframes cardDriftIn {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .placed-card {
+            position: absolute;
+            width: 106px;
+            height: 164px;
+            z-index: 10;
+            cursor: grab;
+            touch-action: none;
+            /* Only trigger entrance fade-in ONCE when the element is actually created */
+            animation: cardDriftIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .placed-card:active {
+            cursor: grabbing;
+        }
+        .placed-card.dragging {
+            z-index: 100;
+            opacity: 0.95;
+        }
+
+        /* Internal chassis with soft, settled 2D rotate state updates */
+        .card-inner-chassis {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--card-base);
+            position: relative;
+            /* Using ease-out transform with cubic-bezier to give a tiny, non-nauseating micro-elastic snap at the end */
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15), border-color 0.4s ease, box-shadow 0.3s ease;
+        }
+
+        /* A gentle levitation hover drift on placed cards to make them feel mystical but settled */
+        .placed-card:hover .card-inner-chassis {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(110, 113, 130, 0.15);
+        }
+
+        .theme-light-active .card-inner-chassis {
+            box-shadow: 0 4px 12px rgba(177, 186, 203, 0.15);
+        }
+        .theme-dark-active .card-inner-chassis {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Nested dashed inner frame decoration */
+        .card-inner-chassis::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 12px;
+            pointer-events: none;
+            border: 1px dashed var(--border-color);
+            opacity: 0.5;
+            transition: border-color 0.4s ease;
+        }
+
+        /* Cozy, settled 2D rotation for reversed state instead of jerky 3D loops */
+        .placed-card.is-reversed .card-inner-chassis {
+            transform: rotate(180deg);
+        }
+        .placed-card.is-reversed:hover .card-inner-chassis {
+            transform: rotate(180deg) translateY(4px); /* Correct inverse translation offsets */
+        }
+
+        /* Simplified, clean minimal SVG line icons with thin strokes */
+        .card-icon-svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke: var(--text-main);
+            opacity: 0.9;
+            transition: stroke 0.3s ease, opacity 0.2s;
+        }
+
+        /* Single absolute delete indicator directly pinned to top left corner of card */
+        .card-delete-trigger {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #F43F5E;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .card-delete-trigger:hover {
+            background-color: #E11D48;
+            transform: scale(1.1);
+        }
+
+        #particleCanvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Dynamic contrast filter tabs config */
+        .theme-light-active .active-filter-node {
+            background-color: var(--text-main-light) !important;
+            color: #FFFFFF !important;
+            border-color: var(--text-main-light) !important;
+        }
+
+        .theme-dark-active .active-filter-node {
+            background-color: var(--text-main-dark) !important;
+            color: var(--bg-dark) !important;
+            border-color: var(--text-main-dark) !important;
+        }
+
+        .cozy-tab-active {
+            border-bottom: 2px solid var(--text-main);
+            font-weight: 600;
+            opacity: 1 !important;
+        }
+
+        /* Input aesthetics mapped to strict contrast variables */
+        input, textarea, select {
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: var(--text-main) !important;
+            border: 1.5px solid var(--border-color) !important;
+        }
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted) !important;
+            opacity: 0.5;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--text-main) !important;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="theme-light-active font-cozy overflow-hidden h-screen flex flex-col relative select-none">
+
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- MAIN APPLICATION HEADER -->
+    <header class="z-10 flex-shrink-0 px-8 py-4 flex items-center justify-between border-b transition-colors duration-400" style="border-color: var(--border-color);">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center border transition-colors duration-400 bg-white/10" style="border-color: var(--border-color);">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8"/>
+                    <path d="M12 2v20M2 12h20M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-mystical text-xs font-bold tracking-[0.18em]" style="color: var(--text-main);">TAROT SANCTUARY</h1>
+                <p class="text-[10px] tracking-wide font-medium" style="color: var(--text-muted);">A altar catalog & study directory</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Theme Toggle Switching -->
+            <button onclick="toggleSanctuaryTheme()" class="cloud-panel px-4 py-1.5 text-[10px] font-semibold tracking-wider flex items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all" style="color: var(--text-main);">
+                <span id="themeToggleText" class="font-whimsical">Dark Realm</span>
+            </button>
+            
+            <button onclick="clearSanctuaryAltar()" class="cloud-panel px-4 py-1.5 text-[10px] font-semibold text-rose-500 hover:text-rose-600 hover:border-rose-300/30 active:scale-[0.98] transition-all font-whimsical">
+                Cleanse Altar
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE SANCTUARY WORKSPACE -->
+    <main class="z-10 flex-1 min-h-0 p-5 flex gap-5">
+        
+        <!-- LARGE SPACE ALTAR WORKSPACE -->
+        <section class="flex-[1.8] flex flex-col min-w-0 h-full">
+            <div class="flex-1 altar-board relative flex items-center justify-center select-none" id="sanctuaryAltar" ondragover="allowAltarDrop(event)" ondrop="handleAltarDrop(event)" onclick="igniteSparkles(event)">
+                
+                <!-- Dainty Constellation Background blue print line outlines -->
+                <div class="absolute inset-12 opacity-10 pointer-events-none flex items-center justify-center transition-opacity">
+                    <svg class="w-full h-full max-w-sm" viewBox="0 0 100 100" fill="none" style="stroke: var(--text-muted); stroke-width: 0.3;">
+                        <circle cx="50" cy="50" r="40" stroke-dasharray="1 3"/>
+                        <circle cx="50" cy="50" r="24"/>
+                        <ellipse cx="50" cy="50" rx="35" ry="8" transform="rotate(-20 50 50)"/>
+                        <path d="M50,10 L50,90 M10,50 L90,50" stroke-dasharray="2 2"/>
+                    </svg>
+                </div>
+
+                <!-- Soft Center Help Panel -->
+                <div class="absolute text-center p-6 pointer-events-none transition-opacity duration-300 max-w-sm flex flex-col items-center gap-2" id="altarPrompt" style="color: var(--text-muted);">
+                    <span class="text-base opacity-70">✦</span>
+                    <p class="font-whimsical text-[11px] font-semibold leading-relaxed" style="color: var(--text-main);">
+                        Drag tarot cards from the inventory below onto your Altar.
+                    </p>
+                    <p class="text-[9px] tracking-widest uppercase font-bold opacity-60">
+                        Drag to arrange • Double-click cards to reverse state
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SPREAD TRACKING DICTIONARY & ARCHIVES -->
+        <aside class="flex-[1.2] flex flex-col gap-4 min-w-0 h-full">
+            
+            <!-- Tab headers with strict border configuration -->
+            <div class="flex gap-2">
+                <button onclick="switchSanctuaryTab('meanings')" id="tabBtnMeanings" class="flex-1 py-2 text-center text-[10px] font-whimsical font-bold tracking-wider cozy-tab-active opacity-60" style="color: var(--text-main);">
+                    MEANINGS DICTIONARY
+                </button>
+                <button onclick="switchSanctuaryTab('journal')" id="tabBtnJournal" class="flex-1 py-2 text-center text-[10px] font-whimsical font-bold tracking-wider opacity-50 hover:opacity-100 transition-all" style="color: var(--text-main);">
+                    ALTAR JOURNAL
+                </button>
+            </div>
+
+            <!-- TAB CONTAINER 1: Dynamic Unified Meanings tracker -->
+            <div id="tabContentMeanings" class="flex-1 cloud-panel p-5 overflow-y-auto flex flex-col gap-3">
+                <div id="emptyInterpretationsState" class="h-full flex flex-col items-center justify-center text-center p-4" style="color: var(--text-muted);">
+                    <span class="text-base mb-1 opacity-50">✦</span>
+                    <p class="font-whimsical text-[11px] font-semibold">Place tarot cards on the altar to generate reading definitions here.</p>
+                </div>
+                <div id="sidebarInterpretationsList" class="hidden flex flex-col gap-3.5 pb-2"></div>
+            </div>
+
+            <!-- TAB CONTAINER 2: Personal Journal Log (CRUD) -->
+            <div id="tabContentJournal" class="hidden flex-1 cloud-panel p-5 overflow-y-auto flex flex-col gap-3">
+                <input type="hidden" id="editLogId" value="">
+                
+                <div class="flex flex-col gap-1">
+                    <label class="text-[9px] font-bold tracking-wider uppercase opacity-75" style="color: var(--text-muted);">Reading Title</label>
+                    <input type="text" id="journalTitle" placeholder="e.g., Seasonal Roadmap" class="w-full bg-white/5 border rounded-xl px-3 py-1.5 text-xs focus:outline-none transition-all">
+                </div>
+                
+                <div class="flex flex-col gap-1">
+                    <label class="text-[9px] font-bold tracking-wider uppercase opacity-75" style="color: var(--text-muted);">Reading Date</label>
+                    <input type="date" id="journalDate" class="w-full bg-white/5 border rounded-xl px-3 py-1.5 text-xs focus:outline-none transition-all">
+                </div>
+                
+                <div class="flex-1 flex flex-col gap-1 min-h-[100px]">
+                    <label class="text-[9px] font-bold tracking-wider uppercase opacity-75" style="color: var(--text-muted);">Intuitive Observations</label>
+                    <textarea id="journalNotes" placeholder="Note down card correlations, intuitive feelings, and spread configurations..." class="w-full flex-1 bg-white/5 border rounded-xl p-3 text-xs focus:outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <button id="commitJournalBtn" onclick="commitSpreadToJournal()" class="w-full py-2 rounded-xl text-[9px] font-bold tracking-wider uppercase hover:opacity-90 active:scale-[0.98] transition-all font-whimsical" style="background-color: var(--text-main); color: var(--card-base);">
+                    SAVE READING TO JOURNAL
+                </button>
+
+                <!-- Archival Vault logs tracker -->
+                <div class="border-t pt-3 mt-1" style="border-color: var(--border-color);">
+                    <h3 class="text-[9px] font-bold tracking-wider uppercase opacity-75 mb-2" style="color: var(--text-muted);">Journal Logs History</h3>
+                    <div id="sanctuaryLogsList" class="flex flex-col gap-2 max-h-[120px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- SLIDER DECK INVENTORY FOOTER -->
+    <footer class="z-10 flex-shrink-0 px-8 py-3.5 border-t transition-colors duration-400 bg-white/5" style="border-color: var(--border-color);">
+        <div class="flex items-center justify-between gap-4 mb-2 flex-wrap">
+            <h2 class="font-whimsical text-[10px] font-bold tracking-wider" style="color: var(--text-main);">78 CARD SANCTUARY VESSEL CATALOG</h2>
+            
+            <!-- Simplified category toggles with dynamic active properties -->
+            <div class="flex gap-1 overflow-x-auto py-0.5">
+                <button onclick="filterSanctuaryCatalog('all', this)" class="catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all active-filter-node font-whimsical" style="border-color: var(--border-color); color: var(--text-muted);">All</button>
+                <button onclick="filterSanctuaryCatalog('major', this)" class="catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all font-whimsical" style="border-color: var(--border-color); color: var(--text-muted);">Major Arcana</button>
+                <button onclick="filterSanctuaryCatalog('cups', this)" class="catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all font-whimsical" style="border-color: var(--border-color); color: var(--text-muted);">Cups</button>
+                <button onclick="filterSanctuaryCatalog('swords', this)" class="catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all font-whimsical" style="border-color: var(--border-color); color: var(--text-muted);">Swords</button>
+                <button onclick="filterSanctuaryCatalog('pentacles', this)" class="catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all font-whimsical" style="border-color: var(--border-color); color: var(--text-muted);">Pentacles</button>
+                <button onclick="filterSanctuaryCatalog('wands', this)" class="catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all font-whimsical" style="border-color: var(--border-color); color: var(--text-muted);">Wands</button>
+            </div>
+        </div>
+
+        <!-- Scrollable deck list. Height set to allow full thumbs without overlapping scrollbars -->
+        <div class="relative min-h-[95px]">
+            <div id="deckSliderTrack" class="flex gap-2.5 overflow-x-auto pb-2 px-1 items-center"></div>
+        </div>
+    </footer>
+
+    <!-- Simplified cozy toast container -->
+    <div id="sanctuaryToast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 opacity-0 pointer-events-none text-[9px] font-bold tracking-wider uppercase px-4 py-2.5 rounded-xl shadow-lg z-50 flex items-center gap-2 border transition-all duration-300" style="background-color: var(--text-main); color: var(--card-base); border-color: var(--border-color);">
+        <span id="toastIcon">✨</span> <span id="toastMessage" class="font-whimsical">Altar Mapped</span>
+    </div>
+
+    <script>
+        const ALL_78_CARDS_DICTIONARY = {
+            // --- MAJOR ARCANA ---
+            "The Fool": { suit: "major", upright: "New cycles, pristine pathways, leaps of innocent trust.", reversed: "Recklessness, uncalculated hazards, naivety, delayed steps.", scenario: "Upright: Dropping your safe corporate job to build an organic tea garden. Reversed: Putting your life savings into an unvetted startup." },
+            "The Magician": { suit: "major", upright: "Conscious creation, willpower activation, alignment of tools.", reversed: "Wasted potential, misdirection, illusions, blockages.", scenario: "Upright: Having the exact compiler, visual specs, and servers ready to launch your application. Reversed: Talking about app drafts online without ever writing code." },
+            "The High Priestess": { suit: "major", upright: "Intuitive clarity, subconscious patterns, inner stillness.", reversed: "Ignoring quiet alerts, superficial focus, hidden parameters.", scenario: "Upright: Halting agreement reviews because your stomach flags a value mismatch. Reversed: Pushing a contract forward even though your nervous system triggers physical anxiety." },
+            "The Empress": { suit: "major", upright: "Organic abundance, physical fertility, slow aesthetic growth.", reversed: "Creative dry spells, codependency, suffocated space.", scenario: "Upright: An organic design collection expanding naturally based on user feedback. Reversed: Over-editing a clean drawing until the layout becomes completely sterile." },
+            "The Emperor": { suit: "major", upright: "Solid infrastructure, boundaries, physical safety.", reversed: "Rigidity, structural friction, authority struggles.", scenario: "Upright: Creating firm contracts and boundaries that preserve your freelancing independence. Reversed: Establishing extreme hourly tracking setups that kill artistic flow." },
+            "The Hierophant": { suit: "major", upright: "Ancestral mentors, structured guidelines, legacy systems.", reversed: "Unorthodox paths, breaking guidelines, custom dogmas.", scenario: "Upright: Utilizing classic woodturning craftsmanship values to manufacture your furniture line. Reversed: Tearing down old guidelines to build a decentralized community workspace." },
+            "The Lovers": { suit: "major", upright: "Core alignment, value decisions, relational symmetry.", reversed: "Internal friction, mismatched parameters, forced choices.", scenario: "Upright: Partnering with a developer who shares your exact aesthetic standards. Reversed: Partnering with a massive corporation solely for cash at the cost of your brand's integrity." },
+            "The Chariot": { suit: "major", upright: "Willpower focus, calculated velocity, direct triumphs.", reversed: "Scattered trajectories, sudden engine stalls, loss of direction.", scenario: "Upright: Managing a complex multi-platform build to launch on time despite changes. Reversed: Trying to learn four complex code libraries at once, resulting in zero completions." },
+            "Strength": { suit: "major", upright: "Gentle persuasion, quiet nervous system mastery, calm poise.", reversed: "Raw volatility, self-doubt loops, energy burnout.", scenario: "Upright: Diffusing an extremely reactive client with soft, data-backed boundaries. Reversed: Deleting your design portfolio after reading one critical review." },
+            "The Hermit": { suit: "major", upright: "Strategic retreat, deep study, finding your quiet light.", reversed: "Toxic isolation, lonely loops, refusing helpful solutions.", scenario: "Upright: Going offline for a month to finish mapping your main database schema. Reversed: Hiding a broken layout from peers because you are anxious about critique." },
+            "The Wheel": { suit: "major", upright: "Macroeconomic shifts, fate synchronicities, turning cycles.", reversed: "Fighting natural changes, stagnation ruts, resisting updates.", scenario: "Upright: Experiencing organic growth because a small mention of your lofi art goes viral. Reversed: Sticking to obsolete code because taking the time to learn updates feels intimidating." },
+            "Justice": { suit: "major", upright: "Objective data audits, system integrity, absolute truth.", reversed: "Biased metrics, evading accountability, unfair traps.", scenario: "Upright: Checking your bank statements objectively and adjusting your spending layout. Reversed: Accusing algorithms of dropping your shop traffic while ignoring severe interface bugs." },
+            "The Hanged Man": { suit: "major", upright: "Strategic pauses, alternative vantage angles, surrender.", reversed: "Artificial stalls, martyr complex, wasted wait times.", scenario: "Upright: Freezing a rollout line to completely rethink how users navigate your landing page. Reversed: Postponing an important lifestyle choice, claiming you are letting the universe decide." },
+            "Death": { suit: "major", upright: "Necessary structural closure, clean slate transitions.", reversed: "Dragging out dead vectors, resisting endings.", scenario: "Upright: Formally archiving a failed code library to free up focus for a pristine new project. Reversed: Spending your core marketing budget trying to revive a product line with zero user conversion." },
+            "Temperance": { suit: "major", upright: "Systems alchemy, balanced chemistry, patience flow.", reversed: "Extreme polarizations, erratic execution, internal friction.", scenario: "Upright: Blending highly complex technical data with a soft, minimalist visual layout. Reversed: Alternating between twenty hours of frantic hyper-work and days of absolute project avoidance." },
+            "The Devil": { suit: "major", upright: "Voluntary dependency loops, safe illusions, attachment patterns.", reversed: "Breaking systemic chains, reclaiming agency, shadow updates.", scenario: "Upright: Staying in a tedious corporate job purely for security while your artistic health degrades. Reversed: Recognizing that your feelings of imposter syndrome are artificial constructs and starting your creative practice." },
+            "The Tower": { suit: "major", upright: "Sudden structural fractures, collapse of false systems.", reversed: "Delayed structural collapse, patching rotten foundations.", scenario: "Upright: A server crash exposing that your data layer lacked backups, forcing an immediate premium rebuild. Reversed: Relying on superficial code patches to cover up severe database errors." },
+            "The Star": { suit: "major", upright: "Nervous system healing, calm clarity, long-term visions.", reversed: "Lost faith loops, creative dryness, cynicism blockages.", scenario: "Upright: Experiencing deep calm and creative flow after completely reorganizing your physical workspace. Reversed: Believing you'll never design a masterpiece again because one launch campaign underperformed." },
+            "The Moon": { suit: "major", upright: "Project ambiguity, dream state tracking, navigating shadows.", reversed: "Fog clearing, exposed secrets, dissolving phantom fears.", scenario: "Upright: Designing a highly atmospheric puzzle game where players are guided purely by visual intuition. Reversed: Uncovering a subtle, long-standing error in your joint business contracts before it causes financial damage." },
+            "The Sun": { suit: "major", upright: "Radiant clarity, total validation, health loops.", reversed: "Temporary clouding, superficial optimism, ego burn.", scenario: "Upright: Sharing a layout you spent months designing and having your target audience celebrate it universally. Reversed: Allowing one minor critical user review to block your joy over hundreds of positive downloads." },
+            "Judgement": { suit: "major", upright: "Awakening calls, path validation, absolute alignment resets.", reversed: "Ignoring your calling track, severe self-criticism loops.", scenario: "Upright: Suddenly realizing you have outgrown low-grade projects and pledging to only accept premium contracts. Reversed: Spending weeks criticizing your previous layout drafts instead of publishing your current design portfolio." },
+            "The World": { suit: "major", upright: "Complete integration, cosmic harmony, triumphant milestone closure.", reversed: "Shortcuts, missing closure steps, unanchored loose loop trails.", scenario: "Upright: Deploying a massive software release, celebrating with your team, and noting deep metric goals achieved. Reversed: Leaving a client project 95% complete with sloppy notes because you are impatient to jump onto a new layout draft." },
+
+            // --- SUIT OF CUPS ---
+            "Ace of Cups": { suit: "cups", upright: "Fresh creative sparks, deep emotional reserves.", reversed: "Drained artistic reserves, blocked creative channels.", scenario: "Upright: Designing an interface that evokes true emotional warmth and organic peace. Reversed: Forcing a creative design project forward when you feel utterly drained and uninspired." },
+            "Two of Cups": { suit: "cups", upright: "Symmetrical connection, unified vows.", reversed: "Values friction, uncoupling.", scenario: "Upright: A mirror-like partnership built on mutual respect and shared vision. Reversed: Active relational discord. Communication wires are crossed; step back to re-align core agreements." },
+            "Three of Cups": { suit: "cups", upright: "Collaborative joy, network support.", reversed: "Exclusion, overindulgence.", scenario: "Upright: Celebrating real milestones within a supportive circle of genuine kindred spirits. Reversed: Gossip or social overindulgence is muddying your creative focal points." },
+            "Four of Cups": { suit: "cups", upright: "Apathy, refusing cosmic invitations.", reversed: "Awakening, active engagement.", scenario: "Upright: Boredom and hyper-focusing on what's missing while ignoring an active gift being offered. Reversed: Shaking off the stagnation and finally opening your eyes to new opportunities." },
+            "Five of Cups": { suit: "cups", upright: "Mourning losses, regret loops.", reversed: "Acceptance, seeing asset balances.", scenario: "Upright: Crying over spilled milk while two perfectly full cups stand directly behind you. Shift your gaze. Reversed: Healing from core grief. You are turning around to see what survived the storm." },
+            "Six of Cups": { suit: "cups", upright: "Nostalgia, childhood healing, innocence.", reversed: "Living in memories, stagnant growth.", scenario: "Upright: Pure, cozy memories or an old friend returning to inject sweetness into your day. Reversed: Clinging to a romanticized past, preventing you from executing updates in the present." },
+            "Seven of Cups": { suit: "cups", upright: "Option paralysis, fantasy paths.", reversed: "Sharp focus, cutting illusions.", scenario: "Upright: Too many glittering clouds. Don't mistake dazzling options for absolute substance. Choose one. Reversed: The illusions evaporate. You finally cut through the static and pick a realistic execution vector." },
+            "Eight of Cups": { suit: "cups", upright: "Brave departure, walking away.", reversed: "Fear of leaving, drifting in ruts.", scenario: "Upright: Consciously turning your back on something that no longer feeds your soul to seek real depth. Reversed: Refusing to leave a toxic or unfulfilling baseline out of sheer comfort or fear of the dark." },
+            "Nine of Cups": { suit: "cups", upright: "Wish fulfillment, material luxury.", reversed: "Inner void, superficial greed.", scenario: "Upright: The classic cosmic wish card. Sensory delight, emotional satisfaction, and treating yourself right. Reversed: Over-indulging to numb an inner void. True satisfaction cannot be bought or eaten." },
+            "Ten of Cups": { suit: "cups", upright: "Relational bliss, long-term harmony.", reversed: "Domestic static, values mismatch.", scenario: "Upright: Ultimate, radiant emotional harmony within your home or chosen family. Long-term peace. Reversed: Domestic tension or misaligned lifestyle choices are creating temporary friction under one roof." },
+            "Page of Cups": { suit: "cups", upright: "Gentle creative sparks, synchronicity.", reversed: "Emotional tantrums, creative blocks.", scenario: "Upright: An unexpected sweet message or intuitive synchronicity popping up like a fish in a cup. Reversed: Emotional fragility or escapism is distorting your communication. Ground your inner child." },
+            "Knight of Cups": { suit: "cups", upright: "Romantic offers, artistic ideals.", reversed: "Moodiness, ghosting behaviors.", scenario: "Upright: A charming entity offering beautiful aesthetic inspiration or a heart-centered invitation. Reversed: A smooth talker who lacks real depth. Watch out for emotional manipulation or ghosting." },
+            "Queen of Cups": { suit: "cups", upright: "Pure empathy, intuitive centerpiece.", reversed: "Co-dependency, boundary bleeding.", scenario: "Upright: Deep psychic attunement. You understand the emotional landscape without absorbing its chaos. Reversed: Emotional burnout from absorbing everyone else's anxieties. Re-establish your energy shield." },
+            "King of Cups": { suit: "cups", upright: "Emotional stability, diplomatic power.", reversed: "Volatility, emotional blackmail.", scenario: "Upright: Absolute mastery over your feelings. Steering through stormy seas with calm wisdom. Reversed: Suppressed anger or under-the-table emotional manipulation. Don't use guilt as a leverage point." },
+
+            // --- SUIT OF SWORDS ---
+            "Ace of Swords": { suit: "swords", upright: "Breakthroughs, absolute truth.", reversed: "Clouded metrics, mental chaos.", scenario: "Upright: A piercing lightning strike of absolute intellectual clarity. The truth cuts cleanly through confusion. Reversed: Miscommunication or over-intellectualizing is creating absolute chaos. Wait for the dust to settle." },
+            "Two of Swords": { suit: "swords", upright: "Stalemate, choosing blind paths.", reversed: "Information overload, forced views.", scenario: "Upright: A difficult choice you are intentionally avoiding. Sitting on the fence won't keep you safe forever. Reversed: The blindfold is torn off. You are forced to look at the data and make a hard executive call." },
+            "Three of Swords": { suit: "swords", upright: "Heartbreak, necessary processing.", reversed: "Purging residual pain, forgiveness.", scenario: "Upright: Experiencing clean, sharp emotional hurt or separation. Let the tears cleanse the system. Reversed: Dragging out old resentments. You are ready to pull out the blades and let the wounds heal." },
+            "Four of Swords": { suit: "swords", upright: "Tactical rest, sanctuary healing.", reversed: "Burnout, frantic restlessness.", scenario: "Upright: A mandatory mental timeout. Lie down, unplug from notifications, and let your nervous system reset. Reversed: Forcing yourself to grind when your brain is entirely fried. Rest now or your body will choose for you." },
+            "Five of Swords": { suit: "swords", upright: "Hollow victories, hostile choices.", reversed: "Lingering regret, making amends.", scenario: "Upright: Winning an argument or conflict at the total cost of your long-term relationships. Was it worth it? Reversed: Moving past a toxic conflict. Dropping the need to be right to re-establish peace." },
+            "Six of Swords": { suit: "swords", upright: "Transitioning to calmer shores.", reversed: "Carrying baggage, stuck in loops.", scenario: "Upright: Moving away from mental turbulence toward stable operational baselines. The voyage is quiet. Reversed: Attempting to move forward while holding onto all your historic grievances. Drop the weight." },
+            "Seven of Swords": { suit: "swords", upright: "Strategy, stealth, solo missions.", reversed: "Imposter syndrome, coming clean.", scenario: "Upright: Working independently behind the scenes. Be strategic and keep your cards close to your chest. Reversed: Imposter syndrome is tracking you down, or a hidden secret is ready to be brought into the open." },
+            "Eight of Swords": { suit: "swords", upright: "Mental prison, learned helplessness.", reversed: "Blindfold removal, setting self free.", scenario: "Upright: Feeling completely trapped, but the ropes are loose and the swords don't touch you. It's a mental construct. Reversed: Realizing you hold the keys to your own cage. Stepping out of victimhood into real power." },
+            "Nine of Swords": { suit: "swords", upright: "Anxiety loops, catastrophizing.", reversed: "Waking up, cognitive reality checks.", scenario: "Upright: Sleepless nights fueled by worst-case scenarios your mind is inventing. Breathe—it's not real. Reversed: Realizing your thoughts were playing tricks on you. The phantom fears melt under objective logic." },
+            "Ten of Swords": { suit: "swords", upright: "Rock bottom, complete ending.", reversed: "Inevitable dawn, regeneration.", scenario: "Upright: The absolute, final conclusion of a painful dynamic. There is no more damage left to be done. Reversed: Rising from the ashes. You hit the absolute bottom, which means the only remaining direction is up." },
+            "Page of Swords": { suit: "swords", upright: "Hyper-vigilance, data gathering.", reversed: "All talk, hostile rumors, trolling.", scenario: "Upright: A curious, sharp mind analyzing patterns. Gather information but don't rush to execution. Reversed: Defensiveness or spreading unverified rumors. Don't use your words as cheap weapons." },
+            "Knight of Swords": { suit: "swords", upright: "Swift execution, assertive charges.", reversed: "Impulsive crashes, scattered energy.", scenario: "Upright: Charging forward full-throttle to execute a plan. Mind and action are fully unified. Reversed: Careening into a situation blindly without checking the terrain. Speed without strategy equals a crash." },
+            "Queen of Swords": { suit: "swords", upright: "Clear boundaries, objective truth.", reversed: "Cynical cruelty, icy hyper-criticism.", scenario: "Upright: Cutting through emotional fluff with sharp, objective boundaries. Truth delivered with total poise. Reversed: Using your intellect as a cold, clinical shield to wound others before they can touch your heart." },
+            "King of Swords": { suit: "swords", upright: "Intellectual rule, systemic logic.", reversed: "Tyranny, manipulative rhetoric.", scenario: "Upright: Acting as the supreme objective judge. Rely strictly on hard evidence, logic, and absolute alignment. Reversed: Using legal jargon or intellectual supremacy to manipulate or control a vulnerable system." },
+
+            // --- SUIT OF PENTACLES ---
+            "Ace of Pentacles": { suit: "pentacles", upright: "Material seeds, physical wealth.", reversed: "Missed yields, poor planning.", scenario: "Upright: A beautiful, tangible opportunity presenting itself. A seed for massive long-term security. Reversed: An ungrounded project. You are focusing on immediate cash instead of building a proper foundation." },
+            "Two of Pentacles": { suit: "pentacles", upright: "Fluid juggling, adaptability.", reversed: "Over-extended, dropped assets.", scenario: "Upright: Balance inside a chaotic routine. Managing multiple cash streams or schedules with total grace. Reversed: The balls are dropping. You are over-committed and your physical health or budget is starting to fracture." },
+            "Three of Pentacles": { suit: "pentacles", upright: "Mastery, team collaboration.", reversed: "Ego clashes, rushed quality.", scenario: "Upright: Synchronized collaboration where every entity brings a specialized, respected skill to build a legacy. Reversed: Friction in the workspace because someone's ego is blocking aligned, high-quality production." },
+            "Four of Pentacles": { suit: "pentacles", upright: "Financial control, hoarding keys.", reversed: "Letting go, asset liquidation.", scenario: "Upright: Securing assets conservatively. Beware of holding on so tightly out of fear that you block fresh flows. Reversed: Releasing a scarcity mindset. Choosing to invest, spend, or open up your hoarding patterns." },
+            "Five of Pentacles": { suit: "pentacles", upright: "Scarcity focus, material isolation.", reversed: "Finding sanctuary, warm updates.", scenario: "Upright: Feeling completely left out in the cold financially or socially. The door to support is right next to you—knock. Reversed: Re-entering the warmth. Financial relief arrives or a system offers a healing hand." },
+            "Six of Pentacles": { suit: "pentacles", upright: "Generous exchange, balanced flow.", reversed: "Strings attached, dependency traps.", scenario: "Upright: A beautiful, symmetrical ecosystem of giving and receiving. Resources flow exactly where needed. Reversed: Charitable gifts that come with toxic emotional strings attached. Watch out for hidden power plays." },
+            "Seven of Pentacles": { suit: "pentacles", upright: "Patience, evaluating slow growth.", reversed: "Impatience, bad investment loops.", scenario: "Upright: Pausing to view the slow, organic progress of your hard labor. Trust the timeline; do not force it. Reversed: Frustration over slow returns. You are tempted to dig up the seeds before they've even cracked open." },
+            "Eight of Pentacles": { suit: "pentacles", upright: "Diligence, mastering raw craft.", reversed: "Perfectionist ruts, rushed outputs.", scenario: "Upright: Deep, immersive focus on honing your technical skills. Putting in the quiet, repetitive hours. Reversed: Getting entirely lost in meaningless perfectionism, or rushing through a build and delivering lazy quality." },
+            "Nine of Pentacles": { suit: "pentacles", upright: "Self-reliance, luxury, autonomy.", reversed: "False luxury, over-working, shallow vanity.", scenario: "Upright: Enjoying the abundant, beautiful fruits of your independent labor. Absolute material security and taste. Reversed: You look wealthy or stable on social media, but underneath you are completely exhausted or broke." },
+            "Ten of Pentacles": { suit: "pentacles", upright: "Generational legacy, total wealth.", reversed: "Systemic cracks, asset friction.", scenario: "Upright: The gold standard of long-term security, structural stability, and interconnected lineage. Reversed: Family squabbles over money or heritage. A reminder that material stability cannot patch over deep emotional voids." },
+            "Page of Pentacles": { suit: "pentacles", upright: "Practical ambitions, fresh updates.", reversed: "Procrastination, ungrounded concepts.", scenario: "Upright: A grounded, practical idea or educational opportunity. A beautiful invitation to start a new career track. Reversed: Endless daydreaming without ever taking a single physical action step. Stop planning and start doing." },
+            "Knight of Pentacles": { suit: "pentacles", upright: "Methodical grinds, absolute reliability.", reversed: "Stuck in a rut, structural inertia.", scenario: "Upright: Moving forward with relentless, unshakeable consistency. Keeping promises and grinding out details. Reversed: Routine has turned into an absolute prison. You are completely stagnant; change up your environment." },
+            "Queen of Pentacles": { suit: "pentacles", upright: "Grounded luxury, domestic warmth.", reversed: "Smothering care, financial drain.", scenario: "Upright: The ultimate cozy provider. Balancing physical wealth with a warm, open-hearted domestic space. Reversed: Neglecting your personal environment, or over-mothering others to the point of absolute personal drain." },
+            "King of Pentacles": { suit: "pentacles", upright: "Enterprise mastery, sovereignty.", reversed: "Corrupt operations, material greed.", scenario: "Upright: Absolute control over your material world. A reliable business archetype focused on structural scaling. Reversed: Ruthless greed or evaluating humans strictly by their financial net worth. A system corrupted by vanity." },
+
+            // --- SUIT OF WANDS ---
+            "Ace of Wands": { suit: "wands", upright: "Inspirational sparks, core vitality.", reversed: "Stalled fire, creative boredom.", scenario: "Upright: A magnificent lightning bolt of raw, unadulterated passion and creative adrenaline. Execute immediately. Reversed: A flash-in-the-pan concept that has completely run out of fuel. You lack real core desire for this." },
+            "Two of Wands": { suit: "wands", upright: "Future roadmapping, horizon checks.", reversed: "Playing small, fear of the unknown.", scenario: "Upright: Standing secure on your current achievements while plotting global expansion vectors. Map the vision. Reversed: Choosing to stay safe inside your comfort zone because the open ocean feels too terrifying to navigate." },
+            "Three of Wands": { suit: "wands", upright: "Foresight, ships entering layout.", reversed: "Unexpected delays, stalled ventures.", scenario: "Upright: Your long-term investments and structural plans are moving across open water. Victory is on its way. Reversed: Your ships are stranded in harbor due to poor foresight or cutting critical operational corners." },
+            "Four of Wands": { suit: "wands", upright: "Homecoming milestones, safety.", reversed: "Internal harmony only, friction.", scenario: "Upright: A joyful celebration of stability, deep alignment, and community foundation. Rest in this safe harbor. Reversed: Tension in your immediate community or family. Create an internal sanctuary where outside noise can't touch you." },
+            "Five of Wands": { suit: "wands", upright: "Ego friction, multi-directional noise.", reversed: "Escaping chaos, fake consensus.", scenario: "Upright: Everyone is shouting and swinging their sticks without listening. Competitive noise; focus on your own rhythm. Reversed: Avoiding constructive debate out of fear, resulting in a fragile, fake consensus that will crack later." },
+            "Six of Wands": { suit: "wands", upright: "Public triumph, validation.", reversed: "Fall from grace, private wins only.", scenario: "Upright: Earning widespread, well-deserved public applause and recognition for your execution. Bask in it. Reversed: Chasing external likes and clout instead of building things that actually hold internal value." },
+            "Seven of Wands": { suit: "wands", upright: "Holding high ground, boundaries.", reversed: "Absolute burnout, giving up ground.", scenario: "Upright: Defending your unique position against a massive barrage of critics or competitors. You have the higher ground. Reversed: Overwhelmed by external demands. Your boundaries have collapsed because you tried to fight everyone at once." },
+            "Eight of Wands": { suit: "wands", upright: "Sudden velocity, rapid alignment.", reversed: "Chaotic stalls, resisting speed.", scenario: "Upright: Everything moves simultaneously at lightspeed. Blocks dissolve and messages fly back and forth. Ride the wave. Reversed: Frustrating delays or chaotic misfires. Pushing a timeline when the universe is clearly trying to slow you down." },
+            "Nine of Wands": { suit: "wands", upright: "Resilience, holding the final wall.", reversed: "Paranoia, absolute exhaustion.", scenario: "Upright: Tired, bruised, and battle-weary, but you are standing firm before your boundary line. Hold the fort. Reversed: Your defensive walls have turned into total paranoia. You are treating genuine allies like active enemies." },
+            "Ten of Wands": { suit: "wands", upright: "Heavy burdens, nearing goals.", reversed: "Refusing delegation, collapse.", scenario: "Upright: Carrying all ten heavy pillars alone toward the finish line. You are almost there, but the weight is immense. Reversed: Refusing to delegate tasks. Drop some of the wood before your spine cracks under the pressure." },
+            "Page of Wands": { suit: "wands", upright: "Exploration, raw passion sparks.", reversed: "Idle gossip, ungrounded ideas.", scenario: "Upright: A joyful, free-spirited explorer running into a fresh creative playground. High energy, low structure. Reversed: Starting fifty cool projects and abandoning every single one the second the initial dopamine fade sets in." },
+            "Knight of Wands": { suit: "wands", upright: "Inspired momentum, brave pursuits.", reversed: "Scattered fires, reckless paths.", scenario: "Upright: A passionate, dynamic charge directly toward your dreams. Absolute confidence and magnetic speed. Reversed: A chaotic firecracker zip-zapping everywhere. You are burning bridges and resources out of sheer impatience." },
+            "Queen of Wands": { suit: "wands", upright: "Radiant charisma, independence.", reversed: "Jealous fits, low creative vitalities.", scenario: "Upright: Secure, vibrant, magnetic sovereignty. You command attention effortlessly by simply being entirely yourself. Reversed: Insecurity manifesting as jealousy or competitive pettiness. Reconnect with your internal sun." },
+            "King of Wands": { suit: "wands", upright: "Visionary innovation, bold leadership.", reversed: "Ruthless expectations, explosive ego.", scenario: "Upright: Leading via pure inspiration and entrepreneurial fire. Turning broad visions into active, exciting realities. Reversed: A tyrannical boss throwing explosive tantrums when reality fails to meet their completely impossible standards." }
+        };
+
+        // Simplified, airy vector lines replacing thick cluttered symbols
+        const SUIT_SVGS = {
+            // Sleek Celestial Alignment Portal style replacing the chunky moon
+            "major": `<svg class="card-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 2" /><path d="M12 3v18M3 12h18" stroke-width="0.7" opacity="0.6"/><path d="M12 7.5L14.5 12l-2.5 4.5-2.5-4.5z" stroke-width="1" fill="currentColor" fill-opacity="0.1"/></svg>`,
+            "cups": `<svg class="card-icon-svg" viewBox="0 0 24 24"><path d="M17 8H7c0 3 1.5 5 5 5s5-2 5-5ZM12 13v5M9 18h6"/></svg>`,
+            "swords": `<svg class="card-icon-svg" viewBox="0 0 24 24"><path d="M12 4v12M9 13h6M11 16h2"/></svg>`,
+            "pentacles": `<svg class="card-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><polygon points="12,7.5 13.5,10.5 17,11 14.5,13.5 15,17 12,15.5 9,17 9.5,13.5 7,11 10.5,10.5"/></svg>`,
+            "wands": `<svg class="card-icon-svg" viewBox="0 0 24 24"><path d="m6 18 12-12"/><circle cx="18" cy="6" r="1.5" fill="none"/><path d="m14 7 1-1M17 10l1-1"/></svg>`
+        };
+
+        let placedAltarCards = [];
+        let catalogFilter = 'all';
+        let activeTab = 'meanings';
+        let currentTheme = 'theme-light-active';
+
+        // Settled Sparkle Engine configuration
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let sparkles = [];
+
+        function resizeSparkleCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Sparkle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 2 + 1.5; // Slightly smaller sizes for settled magic feel
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.015; // Slow, stable decay curves
+                this.speedX = (Math.random() - 0.5) * 1.5; // Reduced speed vectors
+                this.speedY = (Math.random() - 0.5) * 1.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y - this.size);
+                ctx.quadraticCurveTo(this.x, this.y, this.x + this.size, this.y);
+                ctx.quadraticCurveTo(this.x, this.y, this.x, this.y + this.size);
+                ctx.quadraticCurveTo(this.x, this.y, this.x - this.size, this.y);
+                ctx.quadraticCurveTo(this.x, this.y, this.x, this.y - this.size);
+                ctx.fillStyle = `rgb(var(--sparkle-rgb))`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createSparkleCluster(x, y, count = 8) {
+            for (let i = 0; i < count; i++) {
+                sparkles.push(new Sparkle(x, y));
+            }
+        }
+
+        function animateSparkles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                sparkles[i].update();
+                if (sparkles[i].alpha <= 0) {
+                    sparkles.splice(i, 1);
+                } else {
+                    sparkles[i].draw();
+                }
+            }
+            requestAnimationFrame(animateSparkles);
+        }
+
+        function igniteSparkles(e) {
+            if (e.target.id === 'sanctuaryAltar' || e.target.id === 'altarPrompt') {
+                createSparkleCluster(e.clientX, e.clientY, 8);
+            }
+        }
+
+        // Render Footer catalog deck slider track
+        function renderCatalogDeck() {
+            const track = document.getElementById('deckSliderTrack');
+            track.innerHTML = '';
+
+            Object.keys(ALL_78_CARDS_DICTIONARY).forEach(name => {
+                const card = ALL_78_CARDS_DICTIONARY[name];
+                
+                if (catalogFilter !== 'all' && card.suit !== catalogFilter) return;
+
+                const isPlacedOnAltar = placedAltarCards.some(pc => pc.name === name);
+
+                const thumb = document.createElement('div');
+                thumb.className = `shrink-0 w-20 h-20 rounded-2xl border flex flex-col justify-between items-center p-2 cursor-grab hover:scale-105 active:scale-95 transition-all select-none bg-white/5 ${isPlacedOnAltar ? 'opacity-20 pointer-events-none' : ''}`;
+                thumb.style.borderColor = 'var(--border-color)';
+                thumb.draggable = !isPlacedOnAltar;
+
+                thumb.ondragstart = (e) => {
+                    e.dataTransfer.setData('text/plain', name);
+                    e.dataTransfer.effectAllowed = 'copy';
+                };
+
+                thumb.innerHTML = `
+                    <div class="h-8 flex items-center justify-center">${SUIT_SVGS[card.suit]}</div>
+                    <div class="text-[8px] font-whimsical font-semibold text-center tracking-wide leading-none max-w-full truncate" style="color: var(--text-main);">${name}</div>
+                `;
+
+                track.appendChild(thumb);
+            });
+        }
+
+        function allowAltarDrop(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+        }
+
+        function handleAltarDrop(e) {
+            e.preventDefault();
+            const altar = document.getElementById('sanctuaryAltar');
+            const altarRect = altar.getBoundingClientRect();
+            const cardName = e.dataTransfer.getData('text/plain');
+
+            if (!cardName || !ALL_78_CARDS_DICTIONARY[cardName]) return;
+
+            // Centers dropped card under coordinates precisely
+            const dropX = e.clientX - altarRect.left - 53;
+            const dropY = e.clientY - altarRect.top - 82;
+
+            const xCoord = Math.max(5, Math.min(dropX, altarRect.width - 110));
+            const yCoord = Math.max(5, Math.min(dropY, altarRect.height - 170));
+
+            if (placedAltarCards.some(pc => pc.name === cardName)) return;
+
+            const cardObj = {
+                id: 'vessel_' + Date.now() + '_' + Math.floor(Math.random() * 100),
+                name: cardName,
+                x: xCoord,
+                y: yCoord,
+                reversed: false
+            };
+
+            placedAltarCards.push(cardObj);
+            createSparkleCluster(e.clientX, e.clientY, 10);
+
+            renderPlacedCards();
+            renderCatalogDeck();
+            compileUnifiedInterpretations();
+            triggerSanctuaryToast(`${cardName} placed on Altar`);
+        }
+
+        function renderPlacedCards() {
+            const altar = document.getElementById('sanctuaryAltar');
+            const prompt = document.getElementById('altarPrompt');
+
+            // Handle help placeholder panel visibility without touching cards list
+            if (placedAltarCards.length === 0) {
+                prompt.style.opacity = '1';
+                prompt.style.pointerEvents = 'auto';
+            } else {
+                prompt.style.opacity = '0';
+                prompt.style.pointerEvents = 'none';
+            }
+
+            // Map tracking existing nodes
+            const currentlyRenderedIds = new Set(placedAltarCards.map(c => c.id));
+
+            // Clean up old card node tags that do not belong to current spreads anymore
+            const currentElements = altar.querySelectorAll('.placed-card');
+            currentElements.forEach(el => {
+                if (!currentlyRenderedIds.has(el.id)) {
+                    el.remove();
+                }
+            });
+
+            // Patch existing elements or append new ones incrementally to prevent repainting flash/blink
+            placedAltarCards.forEach(card => {
+                let cardEl = document.getElementById(card.id);
+                const meta = ALL_78_CARDS_DICTIONARY[card.name];
+
+                if (!cardEl) {
+                    // Create newly placed card node only
+                    cardEl = document.createElement('div');
+                    cardEl.className = 'placed-card select-none';
+                    cardEl.id = card.id;
+
+                    cardEl.innerHTML = `
+                        <button class="card-delete-trigger">&times;</button>
+                        <div class="card-inner-chassis">
+                            <div class="text-[7px] font-whimsical font-bold tracking-widest uppercase opacity-60 card-suit-badge" style="color: var(--text-muted);"></div>
+                            <div class="flex-1 flex items-center justify-center card-svg-box"></div>
+                            <div class="font-whimsical text-[9px] font-bold tracking-wide text-center leading-tight select-none mt-1 card-title-label" style="color: var(--text-main);"></div>
+                        </div>
+                    `;
+
+                    // Pinned single custom click delete triggers
+                    cardEl.querySelector('.card-delete-trigger').onclick = (e) => {
+                        sweepSingleCard(card.id, e);
+                    };
+
+                    bindPointerMotion(cardEl, card);
+
+                    // Settled double-tap to reverse states cleanly
+                    cardEl.ondblclick = (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        card.reversed = !card.reversed;
+                        createSparkleCluster(e.clientX, e.clientY, 6);
+                        renderPlacedCards();
+                        compileUnifiedInterpretations();
+                        triggerSanctuaryToast(`${card.name} reversed`);
+                    };
+
+                    altar.appendChild(cardEl);
+                }
+
+                // Smoothly update static text nodes if changed, preventing flash repaints
+                const badge = cardEl.querySelector('.card-suit-badge');
+                if (badge.textContent !== meta.suit) badge.textContent = meta.suit;
+
+                const svgBox = cardEl.querySelector('.card-svg-box');
+                if (svgBox.innerHTML === '') svgBox.innerHTML = SUIT_SVGS[meta.suit];
+
+                const label = cardEl.querySelector('.card-title-label');
+                if (label.textContent !== card.name) label.textContent = card.name;
+
+                // Dynamically reposition coordinate offsets without replacing tree nodes
+                cardEl.style.left = `${card.x}px`;
+                cardEl.style.top = `${card.y}px`;
+
+                // Handle visual flip orientations on card container class safely
+                if (card.reversed) {
+                    cardEl.classList.add('is-reversed');
+                } else {
+                    cardEl.classList.remove('is-reversed');
+                }
+            });
+        }
+
+        // Pointer event mapping to enable both mouse dragging and touch interactions cleanly
+        function bindPointerMotion(element, cardState) {
+            let startCursorX, startCursorY;
+            let initialCardX, initialCardY;
+
+            element.addEventListener('pointerdown', (e) => {
+                if (e.target.tagName.toLowerCase() === 'button') return;
+                
+                // Stop event propagation to prevent multiple overlapping cards from registering drag events simultaneously
+                e.stopPropagation();
+                e.preventDefault();
+
+                element.setPointerCapture(e.pointerId);
+                element.classList.add('dragging');
+
+                startCursorX = e.clientX;
+                startCursorY = e.clientY;
+                initialCardX = cardState.x;
+                initialCardY = cardState.y;
+
+                element.addEventListener('pointermove', onPointerDrag);
+                element.addEventListener('pointerup', onPointerRelease);
+            });
+
+            function onPointerDrag(e) {
+                e.stopPropagation();
+                const dX = e.clientX - startCursorX;
+                const dY = e.clientY - startCursorY;
+                const altar = document.getElementById('sanctuaryAltar');
+                const altarRect = altar.getBoundingClientRect();
+
+                let newX = initialCardX + dX;
+                let newY = initialCardY + dY;
+
+                // Capture precise constraints
+                cardState.x = Math.max(3, Math.min(newX, altarRect.width - 110));
+                cardState.y = Math.max(3, Math.min(newY, altarRect.height - 168));
+
+                element.style.left = `${cardState.x}px`;
+                element.style.top = `${cardState.y}px`;
+            }
+
+            function onPointerRelease(e) {
+                e.stopPropagation();
+                element.releasePointerCapture(e.pointerId);
+                element.classList.remove('dragging');
+                element.removeEventListener('pointermove', onPointerDrag);
+                element.removeEventListener('pointerup', onPointerRelease);
+                compileUnifiedInterpretations();
+            }
+        }
+
+        function sweepSingleCard(id, event) {
+            event.stopPropagation();
+            placedAltarCards = placedAltarCards.filter(c => c.id !== id);
+            renderPlacedCards();
+            renderCatalogDeck();
+            compileUnifiedInterpretations();
+            triggerSanctuaryToast("Vessel swept from Altar", false);
+        }
+
+        function clearSanctuaryAltar() {
+            placedAltarCards = [];
+            renderPlacedCards();
+            renderCatalogDeck();
+            compileUnifiedInterpretations();
+            triggerSanctuaryToast("Altar Cleansed", true);
+        }
+
+        function filterSanctuaryCatalog(category, buttonNode) {
+            document.querySelectorAll('.catalog-filter-btn').forEach(btn => {
+                btn.className = "catalog-filter-btn px-2.5 py-0.5 text-[9px] font-bold tracking-wide uppercase rounded-full border transition-all font-whimsical";
+                btn.style.borderColor = 'var(--border-color)';
+                btn.style.color = 'var(--text-muted)';
+            });
+            
+            buttonNode.classList.add('active-filter-node');
+            catalogFilter = category;
+            renderCatalogDeck();
+        }
+
+        // REAL-TIME INTEGRATED DICTIONARY WRAPPER
+        function compileUnifiedInterpretations() {
+            const emptyState = document.getElementById('emptyInterpretationsState');
+            const container = document.getElementById('sidebarInterpretationsList');
+
+            if (placedAltarCards.length === 0) {
+                emptyState.style.display = 'flex';
+                container.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.style.display = 'flex';
+            container.innerHTML = '';
+
+            placedAltarCards.forEach(card => {
+                const meta = ALL_78_CARDS_DICTIONARY[card.name];
+                const block = document.createElement('div');
+                block.className = 'border rounded-2xl p-4 flex flex-col gap-2.5 shadow-sm transition-all bg-white/5';
+                block.style.borderColor = 'var(--border-color)';
+
+                // Dynamically check upright/reversed orientation state & toggle display accordingly
+                const orientationLabel = card.reversed ? 'Reversed Resonance' : 'Upright Resonance';
+                const themePillClass = card.reversed ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+                const activeResonanceText = card.reversed ? meta.reversed : meta.upright;
+
+                block.innerHTML = `
+                    <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border-color);">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 flex items-center justify-center text-[var(--text-main)]">${SUIT_SVGS[meta.suit]}</span>
+                            <span class="font-mystical text-xs font-semibold tracking-wide" style="color: var(--text-main);">${card.name}</span>
+                        </div>
+                        <span class="text-[8px] font-whimsical font-bold px-2 py-0.5 rounded-full uppercase ${themePillClass}">
+                            ${card.reversed ? 'Reversed' : 'Upright'}
+                        </span>
+                    </div>
+
+                    <!-- Only show Upright meaning when upright, and Reversed meaning when reversed -->
+                    <div class="text-[11px] leading-relaxed flex flex-col gap-2">
+                        <div>
+                            <span class="font-bold opacity-80 uppercase text-[8px] tracking-wider block mb-0.5 text-inherit" style="color: var(--text-muted);">${orientationLabel}:</span>
+                            <p class="font-elegant italic text-[13px] leading-relaxed font-medium" style="color: var(--text-main);">${activeResonanceText}</p>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] leading-relaxed border-t pt-2" style="border-color: var(--border-color);">
+                        <span class="font-bold opacity-80 uppercase text-[8px] tracking-wider block mb-0.5" style="color: var(--text-muted);">Operational Path:</span>
+                        <p class="opacity-90 font-cozy" style="color: var(--text-muted);">${card.reversed ? 'This setup indicates friction loops, ungrounded plans, blockages, or unvetted metrics requiring immediate strategic pauses.' : 'This vessel signals clean momentum, uncorrupted intuitive lines, stable architecture, and organic production pathways.'}</p>
+                    </div>
+
+                    <div class="rounded-xl p-3 bg-white/5 border border-dashed" style="border-color: var(--border-color);">
+                        <span class="font-mystical font-bold opacity-80 uppercase text-[7px] tracking-widest block mb-1" style="color: var(--text-muted);">Reality Analogy:</span>
+                        <p class="font-elegant italic text-[12px] leading-relaxed" style="color: var(--text-muted);">${meta.scenario}</p>
+                    </div>
+                `;
+
+                container.appendChild(block);
+            });
+        }
+
+        // Dynamic Tab Switching
+        function switchSanctuaryTab(tab) {
+            activeTab = tab;
+            const btnMeanings = document.getElementById('tabBtnMeanings');
+            const btnJournal = document.getElementById('tabBtnJournal');
+            const tabMeanings = document.getElementById('tabContentMeanings');
+            const tabJournal = document.getElementById('tabContentJournal');
+
+            if (tab === 'meanings') {
+                btnMeanings.classList.add('cozy-tab-active');
+                btnJournal.classList.remove('cozy-tab-active');
+                tabMeanings.classList.remove('hidden');
+                tabJournal.classList.add('hidden');
+            } else {
+                btnJournal.classList.add('cozy-tab-active');
+                btnMeanings.classList.remove('cozy-tab-active');
+                tabJournal.classList.remove('hidden');
+                tabMeanings.classList.add('hidden');
+            }
+        }
+
+        // High contrast Light/Dark Realms Theme switcher
+        function toggleSanctuaryTheme() {
+            const body = document.body;
+            const toggleText = document.getElementById('themeToggleText');
+
+            if (currentTheme === 'theme-light-active') {
+                currentTheme = 'theme-dark-active';
+                body.className = "theme-dark-active font-cozy overflow-hidden h-screen flex flex-col relative";
+                if (toggleText) toggleText.innerText = "Light Realm";
+            } else {
+                currentTheme = 'theme-light-active';
+                body.className = "theme-light-active font-cozy overflow-hidden h-screen flex flex-col relative";
+                if (toggleText) toggleText.innerText = "Dark Realm";
+            }
+
+            renderCatalogDeck();
+            renderPlacedCards();
+            compileUnifiedInterpretations();
+            renderLogsArchive();
+        }
+
+        function triggerSanctuaryToast(message, isMagical = true) {
+            const toast = document.getElementById('sanctuaryToast');
+            const icon = document.getElementById('toastIcon');
+            const text = document.getElementById('toastMessage');
+
+            icon.innerText = isMagical ? "✨" : "📓";
+            text.innerText = message;
+
+            toast.style.opacity = '1';
+            toast.style.pointerEvents = 'auto';
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.pointerEvents = 'none';
+            }, 2500);
+        }
+
+        // Journal Altar Logging System (Full CRUD operations)
+        function commitSpreadToJournal() {
+            const titleInput = document.getElementById('journalTitle').value.trim();
+            const dateInput = document.getElementById('journalDate').value;
+            const notesInput = document.getElementById('journalNotes').value.trim();
+            const editId = document.getElementById('editLogId').value;
+
+            if (!titleInput || !notesInput) {
+                triggerSanctuaryToast("Provide Title and Notes", false);
+                return;
+            }
+
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('ethereal_sanctuary_logs') || '[]');
+            } catch (e) {
+                logs = [];
+            }
+
+            if (editId) {
+                logs = logs.map(item => {
+                    if (item.id === editId) {
+                        return {
+                            ...item,
+                            title: titleInput,
+                            date: dateInput || new Date().toISOString().split('T')[0],
+                            notes: notesInput,
+                            spread: JSON.parse(JSON.stringify(placedAltarCards))
+                        };
+                    }
+                    return item;
+                });
+                triggerSanctuaryToast("Vault updated", true);
+            } else {
+                const newLog = {
+                    id: 'log_' + Date.now(),
+                    title: titleInput,
+                    date: dateInput || new Date().toISOString().split('T')[0],
+                    notes: notesInput,
+                    spread: JSON.parse(JSON.stringify(placedAltarCards))
+                };
+                logs.unshift(newLog);
+                triggerSanctuaryToast("Committed to vault", true);
+            }
+
+            localStorage.setItem('ethereal_sanctuary_logs', JSON.stringify(logs));
+
+            // Reset elements
+            document.getElementById('journalTitle').value = '';
+            document.getElementById('journalNotes').value = '';
+            document.getElementById('editLogId').value = '';
+            document.getElementById('commitJournalBtn').innerText = "SAVE SPREAD TO JOURNAL";
+
+            renderLogsArchive();
+        }
+
+        function renderLogsArchive() {
+            const container = document.getElementById('sanctuaryLogsList');
+            container.innerHTML = '';
+
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('ethereal_sanctuary_logs') || '[]');
+            } catch (e) {
+                logs = [];
+            }
+
+            if (logs.length === 0) {
+                container.innerHTML = `<p class="text-[9px] opacity-60 italic text-center py-4 uppercase tracking-wider font-whimsical">Vault archive is empty</p>`;
+                return;
+            }
+
+            logs.forEach(log => {
+                const cardCount = log.spread ? log.spread.length : 0;
+                const row = document.createElement('div');
+                row.className = 'flex flex-col gap-1.5 p-3 rounded-2xl border text-xs transition-colors bg-white/5';
+                row.style.borderColor = 'var(--border-color)';
+                
+                row.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-whimsical font-bold truncate" style="color: var(--text-main);">${log.title}</p>
+                            <p class="text-[9px] opacity-75 tracking-wider" style="color: var(--text-muted);">${log.date} — Mapped ${cardCount} vessels</p>
+                        </div>
+                        <div class="flex gap-2 shrink-0 select-none">
+                            <button onclick="restoreLoggedReading('${log.id}')" class="text-[9px] font-bold hover:underline font-whimsical text-emerald-500">Restore</button>
+                            <span class="opacity-30">|</span>
+                            <button onclick="loadReadingForEdit('${log.id}')" class="text-[9px] font-bold hover:underline font-whimsical text-sky-500">Edit</button>
+                            <span class="opacity-30">|</span>
+                            <button onclick="deleteLoggedReading('${log.id}', event)" class="text-[9px] font-bold hover:underline font-whimsical text-rose-500">Delete</button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(row);
+            });
+        }
+
+        function restoreLoggedReading(id) {
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('ethereal_sanctuary_logs') || '[]');
+            } catch (e) {
+                logs = [];
+            }
+            const log = logs.find(item => item.id === id);
+
+            if (log) {
+                placedAltarCards = JSON.parse(JSON.stringify(log.spread || []));
+                
+                document.getElementById('journalTitle').value = log.title;
+                document.getElementById('journalDate').value = log.date;
+                document.getElementById('journalNotes').value = log.notes;
+
+                renderPlacedCards();
+                renderCatalogDeck();
+                compileUnifiedInterpretations();
+                switchSanctuaryTab('meanings');
+
+                triggerSanctuaryToast(`Restored: "${log.title}"`, true);
+            }
+        }
+
+        function loadReadingForEdit(id) {
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('ethereal_sanctuary_logs') || '[]');
+            } catch (e) {
+                logs = [];
+            }
+            const log = logs.find(item => item.id === id);
+
+            if (log) {
+                document.getElementById('journalTitle').value = log.title;
+                document.getElementById('journalDate').value = log.date;
+                document.getElementById('journalNotes').value = log.notes;
+                document.getElementById('editLogId').value = log.id;
+                document.getElementById('commitJournalBtn').innerText = "UPDATE SPREAD TO JOURNAL";
+                
+                triggerSanctuaryToast("Ready to edit", false);
+            }
+        }
+
+        function deleteLoggedReading(id, event) {
+            event.stopPropagation();
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('ethereal_sanctuary_logs') || '[]');
+            } catch (e) {
+                logs = [];
+            }
+            logs = logs.filter(item => item.id !== id);
+            localStorage.setItem('ethereal_sanctuary_logs', JSON.stringify(logs));
+
+            if (document.getElementById('editLogId').value === id) {
+                document.getElementById('journalTitle').value = '';
+                document.getElementById('journalNotes').value = '';
+                document.getElementById('editLogId').value = '';
+                document.getElementById('commitJournalBtn').innerText = "FINISH EDITING JOURNAL";
+            }
+
+            renderLogsArchive();
+            triggerSanctuaryToast("Wiped from Vault", false);
+        }
+
+        window.onload = () => {
+            document.getElementById('journalDate').value = new Date().toISOString().split('T')[0];
+
+            resizeSparkleCanvas();
+            animateSparkles();
+
+            renderCatalogDeck();
+            renderPlacedCards();
+            compileUnifiedInterpretations();
+            renderLogsArchive();
+            filterSanctuaryCatalog('all', document.querySelector('.catalog-filter-btn'));
+        };
+
+        window.onresize = () => {
+            resizeSparkleCanvas();
+        };
+    </script>
+</body>
+</html>
